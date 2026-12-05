@@ -1,0 +1,107 @@
+{
+  "model": "bilstm_attn",
+  "model_title": "BiLSTM + Attention",
+  "epochs": 8,
+  "batch_size": 128,
+  "seed": 42,
+  "grid": {
+    "lr": [
+      0.0005,
+      0.001,
+      0.002
+    ],
+    "hidden_dim": [
+      64,
+      128,
+      256
+    ]
+  },
+  "device": "cuda",
+  "started_at": "2026-12-05 13:35:23",
+  "results": [
+    {
+      "name": "lr0.0005_h64",
+      "lr": 0.0005,
+      "hidden_dim": 64,
+      "best_epoch": 7,
+      "best_val_macro_f1": 0.92009,
+      "test_accuracy": 0.91773,
+      "test_macro_f1": 0.917683,
+      "num_params": 3946882,
+      "train_time_sec": 77.4,
+      "wall_time_sec": 79.82
+    },
+    {
+      "name": "lr0.0005_h128",
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "best_epoch": 4,
+      "best_val_macro_f1": 0.92041,
+      "test_accuracy": 0.91757,
+      "test_macro_f1": 0.917534,
+      "num_params": 4112130,
+      "train_time_sec": 85.34,
+      "wall_time_sec": 86.18
+    },
+    {
+      "name": "lr0.0005_h256",
+      "lr": 0.0005,
+      "hidden_dim": 256,
+      "best_epoch": 8,
+      "best_val_macro_f1": 0.917356,
+      "test_accuracy": 0.911671,
+      "test_macro_f1": 0.911627,
+      "num_params": 4639234,
+      "train_time_sec": 141.51,
+      "wall_time_sec": 143.86
+    },
+    {
+      "name": "lr0.001_h64",
+      "lr": 0.001,
+      "hidden_dim": 64,
+      "best_epoch": 5,
+      "best_val_macro_f1": 0.921237,
+      "test_accuracy": 0.919324,
+      "test_macro_f1": 0.919323,
+      "num_params": 3946882,
+      "train_time_sec": 105.11,
+      "wall_time_sec": 105.96
+    }
+  ],
+  "best_config": {
+    "name": "lr0.001_h64",
+    "lr": 0.001,
+    "hidden_dim": 64,
+    "best_epoch": 5,
+    "best_val_macro_f1": 0.921237,
+    "test_accuracy": 0.919324,
+    "test_macro_f1": 0.919323,
+    "num_params": 3946882,
+    "train_time_sec": 105.11,
+    "wall_time_sec": 105.96
+  },
+  "worst_config": {
+    "name": "lr0.0005_h256",
+    "lr": 0.0005,
+    "hidden_dim": 256,
+    "best_epoch": 8,
+    "best_val_macro_f1": 0.917356,
+    "test_accuracy": 0.911671,
+    "test_macro_f1": 0.911627,
+    "num_params": 4639234,
+    "train_time_sec": 141.51,
+    "wall_time_sec": 143.86
+  },
+  "current_scheme_config": null,
+  "finished_at": "2026-12-05 13:42:19",
+  "conclusion": "网格共 4 组（BiLSTM+Attention，8 轮，batch=128，seed=42）。 最优：lr=0.001、hidden_dim=64，Test Macro-F1 = 0.9193、Accuracy = 0.9193。 按学习率平均：0.0005->0.9156、0.001->0.9193；按隐藏层维度平均：64->0.9185、128->0.9175、256->0.9116。 平均值上学习率 0.001 与隐藏层维度 64 各自最好，但同一学习率下把 hidden_dim 从 128 加到 256 并未稳定提升，说明本任务上学习率是更有效的调优杠杆，单纯加宽隐藏层只会增加参数量与训练时间。",
+  "mean_by_lr": {
+    "0.0005": 0.9156,
+    "0.001": 0.9193
+  },
+  "mean_by_hidden": {
+    "64": 0.9185,
+    "128": 0.9175,
+    "256": 0.9116
+  }
+}

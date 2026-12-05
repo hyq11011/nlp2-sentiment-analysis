@@ -1,0 +1,28 @@
+{
+  "model": "textcnn",
+  "model_title": "TextCNN",
+  "vocab_size": 30056,
+  "max_seq_len": 128,
+  "num_classes": 2,
+  "class_names": [
+    "负面",
+    "正面"
+  ],
+  "embed_dim": 128,
+  "hidden_dim": 128,
+  "dropout": 0.5,
+  "best_epoch": 6,
+  "best_val_macro_f1": 0.919005,
+  "decision_rule": "取类别概率较高者 (argmax)",
+  "pad_index": 0,
+  "unk_index": 1,
+  "trained_with": {
+    "mode": "full",
+    "device": "cuda",
+    "batch_size": 128,
+    "lr": 0.001,
+    "epochs": 8,
+    "seed": 42
+  },
+  "num_params": 4001670
+}

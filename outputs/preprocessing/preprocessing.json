@@ -1,0 +1,46 @@
+{
+  "dataset": "online_shopping_10_cats（SophonPlus/ChineseNlpCorpus）",
+  "source_file": "data/online_shopping_10_cats.csv",
+  "raw_rows": 62774,
+  "valid_rows": 62719,
+  "split": {
+    "train": 50175,
+    "val": 6272,
+    "test": 6272,
+    "strategy": "按标签分层 8:1:1，random_state=42"
+  },
+  "vocab": {
+    "size": 30056,
+    "min_word_freq": 2,
+    "max_seq_len": 128,
+    "pad_index": 0,
+    "unk_index": 1
+  },
+  "token_length": {
+    "mean": 22.0,
+    "median": 13,
+    "p90": 48,
+    "p99": 137,
+    "max": 980
+  },
+  "exempted_stopwords": [
+    "一般",
+    "可以"
+  ],
+  "category_counts": {
+    "平板": 9999,
+    "酒店": 9997,
+    "水果": 9992,
+    "洗发水": 9984,
+    "衣服": 9984,
+    "计算机": 3983,
+    "书籍": 3851,
+    "手机": 2323,
+    "蒙牛": 2033,
+    "热水器": 573
+  },
+  "figures": [
+    "length_distribution.png",
+    "category_distribution.png"
+  ]
+}

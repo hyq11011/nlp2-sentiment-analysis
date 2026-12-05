@@ -1,0 +1,10 @@
+[demo] "GET /api/state HTTP/1.1" 200 -
+[demo] "GET /api/state HTTP/1.1" 200 -
+[demo] "GET /api/runs HTTP/1.1" 200 -
+Building prefix dict from the default dictionary ...
+Loading model from cache E:\作业们\电商评论情感分析_终版\jieba.cache
+Loading model cost 0.496 seconds.
+Prefix dict has been built successfully.
+[demo] "POST /api/predict HTTP/1.1" 200 -
+[demo] "POST /api/predict HTTP/1.1" 200 -
+[demo] "POST /api/predict HTTP/1.1" 200 -

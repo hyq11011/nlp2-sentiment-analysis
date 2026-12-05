@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>电商评论情感分析 · 训练与评估结果</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">SA</div>
+      <div>
+        <h1>电商评论情感分析</h1>
+        <p class="brand-sub">NLP-2 · 中文评论正负情感二分类 · TextCNN / BiLSTM / BiLSTM+Attention</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span class="pill" id="pill-device">设备检测中…</span>
+      <span class="pill" id="pill-data">数据未就绪</span>
+      <span class="pill" id="pill-model">模型未加载</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="workbench-sidebar">
+    <h2>情感分析工作台</h2>
+    <nav class="project-nav" aria-label="项目功能">
+      <button type="button" data-section-button="data"><span>数据管理</span><small>评论样本与数据划分</small></button>
+      <button type="button" data-section-button="configuration"><span>模型配置</span><small>选择网络与查看结构</small></button>
+      <button type="button" data-section-button="training"><span>训练管理</span><small>训练配置与轮次进度</small></button>
+      <button type="button" data-section-button="models"><span>模型管理</span><small>加载、查看与下载</small></button>
+      <button type="button" data-section-button="evaluation"><span>结果评估</span><small>训练记录与模型文件</small></button>
+      <button type="button" data-section-button="inference"><span>推理预测</span><small>文本与注意力分析</small></button>
+      <button type="button" data-section-button="browser"><span>浏览器训练</span><small>不装环境·本机内训练</small></button>
+    </nav>
+    <p id="sidebar-runtime" aria-live="polite"></p>
+  </aside>
+
+  <div class="content">
+
+    <!-- 数据管理 -->
+    <section class="card process-card" data-section="data">
+      <h2>数据管理</h2>
+      <article>
+        <h3>加载数据集</h3>
+        <p class="muted">读取 online_shopping_10_cats 原始 CSV：清洗 → jieba 分词去停用词 → 分层 8:1:1 划分 → 建词表 → 定长 128 编码。</p>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-prepare">准备或验证本地数据</button>
+          <button class="btn ghost" data-open-section="training">配置训练参数</button>
+        </div>
+        <p class="muted" id="prepare-status" role="status"></p>
+      </article>
+      <div class="stat-grid" id="prepare-stats"></div>
+      <article>
+        <h3>数据集信息</h3>
+        <div class="two-col">
+          <div class="table-scroll"><table class="table" id="split-table"></table></div>
+          <div class="table-scroll"><table class="table" id="cat-table"></table></div>
+        </div>
+        <ol class="pipeline" aria-label="预处理流程">
+          <li>读取 CSV</li><li>清洗 + 分词</li><li>分层 8:1:1</li><li>定长 128 编码</li>
+        </ol>
+      </article>
+      <article>
+        <h3>评论样例预览</h3>
+        <div class="sample-preview" id="sample-preview"></div>
+      </article>
+      <article>
+        <h3>预处理关键参数</h3>
+        <ul class="kv" id="prep-kv"></ul>
+        <p class="muted" id="prep-note"></p>
+      </article>
+      <article>
+        <h3>分布图</h3>
+        <div class="two-col">
+          <div>
+            <img class="fig" id="fig-len" alt="评论文本长度分布" />
+            <p class="muted">分词后长度分布（截断 / 补零到 128）</p>
+          </div>
+          <div>
+            <img class="fig" id="fig-cat" alt="各品类正负样本对比" />
+            <p class="muted">十个品类的正负样本数</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 模型配置 -->
+    <section class="card process-card" data-section="configuration" hidden>
+      <h2>模型配置</h2>
+      <fieldset class="arch-cards" id="architecture-cards">
+        <legend>选择网络架构</legend>
+        <label class="arch-card"><input type="radio" name="architecture" value="textcnn" />
+          <span>TextCNN<small>并行卷积核 3/4/5，抓局部 n-gram，推理最快</small></span></label>
+        <label class="arch-card"><input type="radio" name="architecture" value="bilstm" />
+          <span>BiLSTM<small>双向循环编码整句，取末层正反向隐状态</small></span></label>
+        <label class="arch-card"><input type="radio" name="architecture" value="bilstm_attn" checked />
+          <span>BiLSTM + Attention<small>对全部时间步加性注意力池化，可输出权重</small></span></label>
+      </fieldset>
+      <article>
+        <h3>模型结构摘要</h3>
+        <pre class="log arch-summary" id="arch-summary"></pre>
+      </article>
+      <article>
+        <h3>三种架构对照</h3>
+        <div class="table-scroll"><table class="table" id="arch-table"></table></div>
+        <p class="muted" id="arch-note">参数量按当前词表规模计算；「已有最佳」取自 outputs/training/ 下对应架构的训练记录。</p>
+      </article>
+      <div class="workbench-actions">
+        <button class="btn primary" data-open-section="training">用该架构配置训练</button>
+        <button class="btn ghost" data-open-section="inference">用已有权重试推理</button>
+      </div>
+    </section>
+
+    <!-- 训练管理 -->
+    <section class="card process-card" data-section="training" hidden>
+      <h2>训练管理</h2>
+      <article>
+        <h3>训练配置</h3>
+        <p class="muted">快速验证：小样本 1 轮，用于确认数据、模型与权重回读链路；完整训练：全量数据多轮，产出可评估的独立测试指标。</p>
+        <div class="form-grid">
+          <label>训练模式
+            <select id="train-mode">
+              <option value="smoke">快速验证（小样本 1 轮）</option>
+              <option value="full" selected>完整训练与测试</option>
+            </select>
+          </label>
+          <label>模型结构
+            <select id="train-model">
+              <option value="bilstm_attn" selected>BiLSTM + Attention</option>
+              <option value="bilstm">BiLSTM</option>
+              <option value="textcnn">TextCNN</option>
+            </select>
+          </label>
+          <label>训练轮数
+            <input type="number" id="train-epochs" value="8" min="1" max="50" />
+          </label>
+          <label>批大小
+            <input type="number" id="train-batch" value="128" min="8" max="512" step="8" />
+          </label>
+          <label>学习率
+            <input type="number" id="train-lr" value="0.001" min="0.00001" max="1" step="0.0005" />
+          </label>
+          <label>计算设备
+            <select id="train-device">
+              <option value="auto" selected>自动选择（优先 CUDA）</option>
+              <option value="cuda">CUDA GPU</option>
+              <option value="cpu">CPU</option>
+            </select>
+          </label>
+          <label>产物目录名
+            <input type="text" id="train-run" value="full" />
+          </label>
+        </div>
+        <button class="btn primary" id="btn-train">开始训练</button>
+        <p class="muted" id="train-hint">训练在主程序外后台执行，可切换页面，回到本页继续查看进度。</p>
+      </article>
+      <article>
+        <h3>训练进度</h3>
+        <div class="progress"><div class="progress-bar" id="train-bar"></div></div>
+        <div class="metric-row" id="train-metrics"></div>
+        <pre class="log" id="train-log">等待开始…</pre>
+      </article>
+    </section>
+
+    <!-- 模型管理 -->
+    <section class="card process-card" data-section="models" hidden>
+      <h2>模型管理</h2>
+      <article>
+        <h3>已训练模型</h3>
+        <div class="table-scroll"><table class="table" id="model-table"></table></div>
+        <p class="muted">权重为 PyTorch <code>state_dict</code>：用 <code>build_model(model, vocab_size, embed_dim, hidden_dim)</code>
+          重建结构后 <code>load_state_dict</code> 即可加载；参数与词表规模必须与配置一致。</p>
+      </article>
+      <article>
+        <h3>模型配置</h3>
+        <p class="muted">点击上表「查看配置」，这里读取对应的 <code>model_config.json</code>。</p>
+        <pre class="log arch-summary" id="model-config">尚未选择模型</pre>
+      </article>
+    </section>
+
+    <!-- 结果评估 -->
+    <section class="card process-card" data-section="evaluation" hidden>
+      <h2>结果评估</h2>
+      <article>
+        <div class="panel-head">
+          <div>
+            <h3>独立测试集指标</h3>
+            <p class="muted">读取 outputs/training/ 下的全部训练记录：独立测试集指标、训练曲线、混淆矩阵、权重与配置下载。</p>
+          </div>
+          <label class="inline-select">训练记录
+            <select id="eval-run"></select>
+          </label>
+        </div>
+        <div class="stat-grid" id="eval-stats"></div>
+        <div class="two-col">
+          <div>
+            <img class="fig" id="fig-curve" alt="训练曲线" />
+            <p class="muted">每轮训练 / 验证损失与准确率，虚线为最佳轮次</p>
+          </div>
+          <div>
+            <img class="fig" id="fig-cm" alt="混淆矩阵" />
+            <p class="muted">测试集混淆矩阵（行=真实，列=预测）</p>
+          </div>
+        </div>
+      </article>
+      <article>
+        <h3>分类别指标</h3>
+        <div class="table-scroll"><table class="table" id="per-class"></table></div>
+      </article>
+      <article>
+        <h3>产物与校验</h3>
+        <ul class="kv" id="artifact-list"></ul>
+        <div class="btn-row" id="download-row"></div>
+      </article>
+    </section>
+
+    <!-- 推理预测 -->
+    <section class="card process-card" data-section="inference" hidden>
+      <h2>推理预测</h2>
+      <article>
+        <div class="panel-head">
+          <div>
+            <h3>输入一条评论</h3>
+            <p class="muted">模型给出正负极性、置信度，并用颜色深浅标出注意力权重最高的词。</p>
+          </div>
+          <label class="inline-select">使用模型
+            <select id="infer-run"></select>
+          </label>
+        </div>
+        <textarea id="infer-text" rows="5" placeholder="例如：这款手机用了一个月，电池续航特别棒，拍照也清晰，非常满意！"></textarea>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-infer">开始分析</button>
+          <button class="btn ghost" data-sample="0">示例·正面</button>
+          <button class="btn ghost" data-sample="1">示例·负面</button>
+          <button class="btn ghost" data-sample="2">示例·转折</button>
+          <button class="btn ghost" data-sample="3">示例·短句</button>
+        </div>
+        <p class="muted" id="infer-hint"></p>
+      </article>
+      <div class="two-col">
+        <article>
+          <h3>模型预测</h3>
+          <div id="infer-result" class="empty">尚未分析</div>
+        </article>
+        <article>
+          <h3>逐词注意力权重</h3>
+          <div id="token-view" class="token-view empty">分析后在这里显示每个词被关注的强度</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 浏览器内训练 -->
+    <section class="card process-card" data-section="browser" hidden>
+      <h2>浏览器内训练</h2>
+      <article>
+        <div class="panel-head">
+          <div>
+            <h3>不装 Python，直接在本页训练一个 TextCNN</h3>
+            <p class="muted">用项目自带的小样本与 TensorFlow.js，在浏览器里完成训练、验证、测试与导出。不请求后台接口，不上传任何数据；打开就是一台离线的小训练机。</p>
+          </div>
+          <span class="bt-badge" id="bt-backend">后端检测中…</span>
+        </div>
+        <p class="muted" id="bt-dataset">正在加载小样本数据集…</p>
+        <p class="muted" id="bt-status" role="status">空闲</p>
+      </article>
+
+      <article>
+        <h3>训练参数</h3>
+        <div class="form-grid">
+          <label>训练轮数
+            <input type="number" id="bt-epochs" value="3" min="1" max="20" />
+          </label>
+          <label>批大小
+            <input type="number" id="bt-batch" value="64" min="8" max="256" step="8" />
+          </label>
+          <label>学习率
+            <input type="number" id="bt-lr" value="0.001" min="0.00001" max="1" step="0.0005" />
+          </label>
+          <label>卷积核数量
+            <input type="number" id="bt-filters" value="128" min="16" max="256" step="16" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-bt-start">在浏览器中开始训练</button>
+          <button class="btn ghost" id="btn-bt-stop" disabled>停止</button>
+          <button class="btn ghost" id="btn-bt-download">导出模型</button>
+          <button class="btn ghost" id="btn-bt-load">恢复上次训练</button>
+        </div>
+        <p class="bt-note">默认 3 轮、batch 64。WebGL 可用时走 GPU，否则自动退到 CPU，会明显变慢。中途停止会保留验证集最优权重。</p>
+      </article>
+
+      <article>
+        <h3>训练进度</h3>
+        <div class="progress"><div class="progress-bar" id="bt-bar"></div></div>
+        <div class="metric-row" id="bt-metrics"></div>
+        <div class="curve-grid">
+          <div>
+            <canvas id="bt-curve-loss" width="320" height="176"></canvas>
+            <p class="curve-cap">每轮损失：实线训练 / 虚线验证</p>
+          </div>
+          <div>
+            <canvas id="bt-curve-acc" width="320" height="176"></canvas>
+            <p class="curve-cap">每轮准确率：实线训练 / 虚线验证</p>
+          </div>
+        </div>
+        <pre class="log" id="bt-log">等待开始…</pre>
+      </article>
+
+      <article>
+        <h3>独立测试集结果</h3>
+        <div class="metric-row" id="bt-val"></div>
+        <p class="bt-note">训练结束会把验证集最优权重回填，再在从未参与训练与调参的测试集上评估。这份小样本是给浏览器演示用的轻量口径，
+          与 PyTorch 全量 6.2 万条的结果分开记录，两者不能相互替代。</p>
+      </article>
+
+      <article>
+        <h3>用浏览器模型试推理</h3>
+        <textarea id="bt-text" rows="4" placeholder="例如：包装完好，手感不错，就是续航有点短。"></textarea>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-bt-predict">分析这条评论</button>
+          <button class="btn ghost" data-bt-sample="这款耳机音质出乎意料的好，低音扎实，佩戴也舒服，强烈推荐！">示例·正面</button>
+          <button class="btn ghost" data-bt-sample="收到货发现屏幕有划痕，客服还一直推诿，非常失望。">示例·负面</button>
+          <button class="btn ghost" data-bt-sample="外观挺好看的，但用两天就卡顿，续航也不行，有点后悔。">示例·转折</button>
+        </div>
+        <div class="two-col">
+          <article>
+            <h3>模型预测</h3>
+            <div id="bt-result" class="empty">尚未分析</div>
+          </article>
+          <article>
+            <h3>逐词关注强度</h3>
+            <div id="bt-token" class="token-view empty">分析后在这里显示每个词被关注的强度</div>
+          </article>
+        </div>
+      </article>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <span>本地离线运行 · 数据与权重均在项目目录内 · 端口默认 8765</span>
+</footer>
+
+<script>window.OFFLINE = true;</script>
+<script src="app.js"></script>
+<script src="browser_trainer.js"></script>
+</body>
+</html>

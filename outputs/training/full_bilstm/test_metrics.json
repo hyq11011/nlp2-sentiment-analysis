@@ -1,0 +1,39 @@
+{
+  "model": "bilstm",
+  "model_title": "BiLSTM",
+  "mode": "full",
+  "device": "cuda",
+  "best_epoch": 5,
+  "test_size": 6272,
+  "test_loss": 0.272102,
+  "accuracy": 0.914541,
+  "macro_f1": 0.914537,
+  "infer_time_sec": 0.333,
+  "confusion_matrix": [
+    [
+      2847,
+      254
+    ],
+    [
+      282,
+      2889
+    ]
+  ],
+  "per_class": {
+    "负面": {
+      "precision": 0.909875359539789,
+      "recall": 0.9180909384069655,
+      "f1": 0.9139646869983948,
+      "support": 3101
+    },
+    "正面": {
+      "precision": 0.9191854915685651,
+      "recall": 0.9110690633869442,
+      "f1": 0.9151092809629395,
+      "support": 3171
+    }
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n          负面     0.9099    0.9181    0.9140      3101\n          正面     0.9192    0.9111    0.9151      3171\n\n    accuracy                         0.9145      6272\n   macro avg     0.9145    0.9146    0.9145      6272\nweighted avg     0.9146    0.9145    0.9145      6272\n",
+  "train_size": 50175,
+  "val_size": 6272
+}

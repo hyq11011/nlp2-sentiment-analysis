@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>浏览器内训练 · 自动验证页</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { background: #f4f6f9; }
+  .wrap { width: min(1000px, 94vw); margin: 24px auto 40px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .head h1 { font-size: 21px; margin: 0; letter-spacing: .3px; }
+  .head p { margin: 6px 0 0; color: #5b6b7c; font-size: 13px; }
+  .card { background: #fff; border: 1px solid #e2e8ef; border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; letter-spacing: .3px; }
+  .card h3 { font-size: 13.5px; margin: 16px 0 8px; color: #33465a; }
+  .muted { color: #5b6b7c; font-size: 12.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #bt-log { height: 240px; }
+  #bt-result { font-size: 13px; }
+  .pred-row { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed #e2e8ef; font-size: 13px; }
+  .pred-row:last-child { border-bottom: none; }
+  .pred-row .tag { flex: 0 0 62px; font-weight: 600; }
+  .pred-row .ok { color: #2e7d5b; }
+  .pred-row .bad { color: #c0504d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>浏览器内训练 · 自动验证</h1>
+      <p>本页打开后自动用 TensorFlow.js 训练一个 TextCNN，训练完把逐轮记录与测试集指标回传，用于生成可复核的验证证据。</p>
+    </div>
+    <span class="bt-badge" id="bt-backend">后端检测中…</span>
+  </div>
+
+  <section class="card">
+    <h2>训练过程</h2>
+    <p class="muted" id="bt-dataset">正在加载小样本数据集…</p>
+    <p class="muted" id="bt-status" role="status">准备中</p>
+    <div class="progress"><div class="progress-bar" id="bt-bar"></div></div>
+    <div class="metric-row" id="bt-metrics"></div>
+    <div class="two">
+      <div>
+        <canvas id="bt-curve-loss" width="320" height="176"></canvas>
+        <p class="curve-cap">每轮损失：实线训练 / 虚线验证</p>
+      </div>
+      <div>
+        <canvas id="bt-curve-acc" width="320" height="176"></canvas>
+        <p class="curve-cap">每轮准确率：实线训练 / 虚线验证</p>
+      </div>
+    </div>
+    <pre class="log" id="bt-log">等待开始…</pre>
+  </section>
+
+  <section class="card">
+    <h2>独立测试集结果</h2>
+    <div class="metric-row" id="bt-val"></div>
+  </section>
+
+  <section class="card">
+    <h2>训练成功后的推理抽查</h2>
+    <div id="bt-result" class="empty">训练完成后自动跑几条样例</div>
+    <div id="bt-token" class="token-view empty">（关注强度着色）</div>
+  </section>
+</div>
+
+<script src="browser_trainer.js"></script>
+<script>
+(function () {
+  const CASES = [
+    ["正面", "这款耳机音质出乎意料的好，低音扎实，佩戴也舒服，强烈推荐！"],
+    ["负面", "收到货发现屏幕有划痕，客服还一直推诿，非常失望。"],
+    ["转折", "外观挺好看的，但用两天就卡顿，续航也不行，有点后悔。"],
+    ["短句", "还行吧。"],
+  ];
+  const CACHE_KEY = "bt_selftest_last";
+  const params = new URLSearchParams(location.search);
+
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function cards(id, items) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.innerHTML = items.map(function (it) {
+      return '<div class="stat"><div class="stat-value">' + it[1] + '</div>'
+        + '<div class="stat-label">' + it[0] + "</div></div>";
+    }).join("");
+  }
+
+  function renderPredictions(list) {
+    const box = document.getElementById("bt-result");
+    if (!box || !list || !list.length) return;
+    box.classList.remove("empty");
+    box.innerHTML = list.map(function (p) {
+      const cls = p.label === p.expect ? "ok" : "bad";
+      const label = p.label || "—";
+      const extra = p.probs ? ("(" + (Math.max(p.probs[0], p.probs[1]) * 100).toFixed(1) + "%)") : "";
+      return '<div class="pred-row"><span class="tag ' + cls + '">' + label + "</span>"
+        + "<span>" + p.text + "</span><span class='muted'>" + extra + "</span></div>";
+    }).join("");
+  }
+
+  function renderLog(history, meta) {
+    const box = document.getElementById("bt-log");
+    if (!box) return;
+    const lines = [];
+    if (meta) {
+      lines.push("样本：train " + meta.counts.train + " / val " + meta.counts.val
+        + " / test " + meta.counts.test + "  序列长度 " + meta.seq_len + "  词表 " + meta.vocab_size);
+    }
+    history.forEach(function (h) {
+      lines.push("Epoch " + h.epoch + "/" + history.length
+        + "  loss=" + h.loss.toFixed(4) + "  acc=" + (h.acc * 100).toFixed(2) + "%"
+        + "  val_loss=" + h.val_loss.toFixed(4) + "  val_acc=" + (h.val_acc * 100).toFixed(2) + "%"
+        + "  val_macro_f1=" + h.val_f1.toFixed(4));
+    });
+    box.textContent = lines.join("\n");
+  }
+
+  function renderSaved(saved) {    const meta = saved.meta || null;
+    const history = saved.history || [];
+    const test = saved.test || null;
+    if (meta) {
+      setText("bt-dataset", "小样本数据集：train " + meta.counts.train + " / val " + meta.counts.val
+        + " / test " + meta.counts.test + "，序列长度 " + meta.seq_len + "，词表 " + meta.vocab_size);
+    }
+    setText("bt-backend", "后端：" + (saved.backend || "—") + " · TF.js " + (saved.tfjs || "—"));
+    setText("bt-status", "训练完成 · 用时 " + (saved.seconds || 0) + "s（重放上次训练记录）");
+    const bar = document.getElementById("bt-bar");
+    if (bar) bar.style.width = "100%";
+    if (history.length) {
+      const last = history[history.length - 1];
+      cards("bt-metrics", [
+        ["已训轮次", history.length + " / " + history.length],
+        ["训练损失", last.loss.toFixed(4)],
+        ["验证准确率", (last.val_acc * 100).toFixed(2) + "%"],
+        ["验证 Macro-F1", last.val_f1.toFixed(4)],
+      ]);
+      renderLog(history, meta);
+      if (window.BrowserTrainer && BrowserTrainer.renderHistory) BrowserTrainer.renderHistory(history);
+    }
+    if (test) {
+      const bestF1 = history.reduce(function (m, h) { return Math.max(m, h.val_f1); }, -Infinity);
+      cards("bt-val", [
+        ["测试准确率", (test.accuracy * 100).toFixed(2) + "%"],
+        ["测试 Macro-F1", test.macro_f1.toFixed(4)],
+        ["最优验证 Macro-F1", Number.isFinite(bestF1) ? bestF1.toFixed(4) : "—"],
+        ["训练耗时", (saved.seconds || 0) + "s"],
+      ]);
+    }
+    renderPredictions(saved.predictions);
+  }
+
+  /** 渲染自检：确认指标卡、日志、曲线画布确实被填上了内容，避免「训练成功但页面空白」。 */
+  function checkRender() {
+    const count = function (sel) {
+      return document.querySelectorAll(sel).length;
+    };
+    const ink = function (sel) {
+      const c = document.querySelector(sel);
+      if (!c || !c.getContext) return -1;
+      const ctx = c.getContext("2d");
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      let painted = 0;
+      for (let i = 3; i < d.length; i += 4 * 37) {
+        if (d[i] > 0) painted += 1;
+      }
+      return painted;
+    };
+    const logBox = document.getElementById("bt-log");
+    return {
+      metric_cards: count("#bt-metrics .stat"),
+      val_cards: count("#bt-val .stat"),
+      pred_rows: count("#bt-result .pred-row"),
+      log_lines: logBox ? logBox.textContent.split("\n").filter(Boolean).length : -1,
+      loss_canvas_ink: ink("#bt-curve-loss"),
+      acc_canvas_ink: ink("#bt-curve-acc"),
+      status_text: (document.getElementById("bt-status") || {}).textContent || "",
+    };
+  }
+
+  function report(payload) {
+    try {
+      fetch("report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch(function () {});
+    } catch (e) { /* 无服务端时忽略 */ }
+  }
+
+  async function run() {
+    const cfg = {
+      epochs: Number(params.get("epochs") || 3),
+      batch: Number(params.get("batch") || 64),
+      lr: Number(params.get("lr") || 0.001),
+      filters: Number(params.get("filters") || 128),
+    };
+    const out = {
+      page: "bt_selftest.html",
+      tfjs: typeof tf !== "undefined" ? tf.version.tfjs : null,
+      started_at: new Date().toISOString(),
+      config: cfg,
+      ok: false,
+    };
+    const t0 = performance.now();
+    try {
+      await BrowserTrainer.init();
+      out.backend = typeof tf !== "undefined" ? tf.getBackend() : null;
+      await BrowserTrainer.train(cfg);
+      out.seconds = Number(((performance.now() - t0) / 1000).toFixed(2));
+      const st = BrowserTrainer.state;
+      out.meta = st.meta;
+      out.history = st.history;
+      if (st.lastTest) {
+        out.test = {
+          accuracy: st.lastTest.accuracy,
+          macro_f1: st.lastTest.macroF1,
+          confusion: st.lastTest.confusion,
+        };
+        out.ok = true;
+      }
+      out.predictions = [];
+      for (const [expect, text] of CASES) {
+        try {
+          const r = await BrowserTrainer.predict(text);
+          out.predictions.push({
+            expect: expect, text: text, label: r.label,
+            confidence: Number(r.confidence.toFixed(4)),
+            probs: r.probs.map((v) => Number(v.toFixed(4))),
+            tokens: r.tokens,
+          });
+        } catch (e) {
+          out.predictions.push({ expect: expect, text: text, error: String(e.message || e) });
+        }
+      }
+      renderPredictions(out.predictions);
+    } catch (err) {
+      out.error = String((err && err.message) || err);
+      const st = document.getElementById("bt-status");
+      if (st) st.textContent = "验证失败：" + out.error;
+    }
+    out.finished_at = new Date().toISOString();
+    out.render_check = checkRender();
+    document.title = out.ok ? "BT_OK" : "BT_FAIL";
+    window.__BT_RESULT__ = out;
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(out)); } catch (e) { /* 隐私模式忽略 */ }
+    report(out);
+  }
+
+  if (params.get("replay") === "1") {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { saved = null; }
+    if (saved) {
+      renderSaved(saved);
+      document.title = "BT_OK";
+      saved.replay = true;
+      saved.render_check = checkRender();
+      window.__BT_RESULT__ = saved;
+      report(saved);
+    } else {
+      run();
+    }
+  } else {
+    run();
+  }
+})();
+</script>
+</body>
+</html>

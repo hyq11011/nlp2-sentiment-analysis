@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-05 14:29:30",
+  "docs_dir": "E:\\作业们\\电商评论情感分析_终版\\docs",
+  "files": {
+    "index.html": {
+      "status": 200,
+      "bytes": 16489,
+      "disk_bytes": 16489,
+      "ok": true
+    },
+    "app.js": {
+      "status": 200,
+      "bytes": 25292,
+      "disk_bytes": 25292,
+      "ok": true
+    },
+    "styles.css": {
+      "status": 200,
+      "bytes": 12026,
+      "disk_bytes": 12026,
+      "ok": true
+    },
+    "browser_trainer.js": {
+      "status": 200,
+      "bytes": 21383,
+      "disk_bytes": 21383,
+      "ok": true
+    },
+    "workbench.json": {
+      "status": 200,
+      "bytes": 16216,
+      "disk_bytes": 16216,
+      "ok": true
+    },
+    "vendor/tf.min.js": {
+      "status": 200,
+      "bytes": 1469861,
+      "disk_bytes": 1469861,
+      "ok": true
+    },
+    "data/meta.json": {
+      "status": 200,
+      "bytes": 1062,
+      "disk_bytes": 1062,
+      "ok": true
+    },
+    "data/vocab.json": {
+      "status": 200,
+      "bytes": 81176,
+      "disk_bytes": 81176,
+      "ok": true
+    },
+    "data/train_X.bin": {
+      "status": 200,
+      "bytes": 1024000,
+      "disk_bytes": 1024000,
+      "ok": true
+    },
+    "data/val_X.bin": {
+      "status": 200,
+      "bytes": 192000,
+      "disk_bytes": 192000,
+      "ok": true
+    },
+    "data/test_X.bin": {
+      "status": 200,
+      "bytes": 192000,
+      "disk_bytes": 192000,
+      "ok": true
+    }
+  },
+  "markup": {
+    "browser_section": true,
+    "browser_nav_button": true,
+    "loads_browser_trainer": true,
+    "nine_sections_ok": true
+  },
+  "browser": {
+    "attempted": true,
+    "ok": true,
+    "fetched_tfjs": true,
+    "fetched_dataset": true,
+    "requests": 19,
+    "sample": [
+      "/app.js",
+      "/assets/preprocessing/category_distribution.png",
+      "/assets/preprocessing/length_distribution.png",
+      "/browser_trainer.js",
+      "/data/meta.json",
+      "/data/test_X.bin",
+      "/data/test_y.bin",
+      "/data/train_X.bin",
+      "/data/train_y.bin",
+      "/data/val_X.bin",
+      "/data/val_y.bin",
+      "/data/vocab.json"
+    ],
+    "screenshot": {
+      "path": "static_site.png",
+      "bytes": 199625,
+      "size": "1280x1700",
+      "distinct_colors": 7019,
+      "dark_ratio": 0.047,
+      "ok": true
+    }
+  },
+  "note": "静态页上的浏览器训练只依赖同目录 vendor/tf.min.js 与 data/*.bin，不需要后端"
+}

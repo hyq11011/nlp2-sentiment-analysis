@@ -1,0 +1,39 @@
+{
+  "model": "bilstm_attn",
+  "model_title": "BiLSTM + Attention",
+  "mode": "full",
+  "device": "cuda",
+  "best_epoch": 4,
+  "test_size": 6272,
+  "test_loss": 0.237579,
+  "accuracy": 0.919324,
+  "macro_f1": 0.919306,
+  "infer_time_sec": 0.39,
+  "confusion_matrix": [
+    [
+      2836,
+      265
+    ],
+    [
+      241,
+      2930
+    ]
+  ],
+  "per_class": {
+    "负面": {
+      "precision": 0.9216769580760481,
+      "recall": 0.9145436955820703,
+      "f1": 0.9180964713499514,
+      "support": 3101
+    },
+    "正面": {
+      "precision": 0.917057902973396,
+      "recall": 0.923998738568275,
+      "f1": 0.9205152371976123,
+      "support": 3171
+    }
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n          负面     0.9217    0.9145    0.9181      3101\n          正面     0.9171    0.9240    0.9205      3171\n\n    accuracy                         0.9193      6272\n   macro avg     0.9194    0.9193    0.9193      6272\nweighted avg     0.9193    0.9193    0.9193      6272\n",
+  "train_size": 50175,
+  "val_size": 6272
+}

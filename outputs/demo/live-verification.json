@@ -1,0 +1,73 @@
+{
+  "base_url": "http://127.0.0.1:8791",
+  "started_in_sec": 4.11,
+  "checks": [
+    {
+      "sample": "先夸后贬的转折句",
+      "text": "外观挺好看的，但用两天就卡顿，续航也不行，有点后悔。",
+      "status": 200,
+      "ok": true,
+      "label": "正面",
+      "probability": null,
+      "count": 10
+    },
+    {
+      "sample": "明确好评",
+      "text": "东西收到了，质量很好，物流也快，下次还会回购。",
+      "status": 200,
+      "ok": true,
+      "label": "正面",
+      "probability": null,
+      "count": 10
+    },
+    {
+      "sample": "明确差评",
+      "text": "太差了，做工粗糙，用了一次就坏了，客服还不理人。",
+      "status": 200,
+      "ok": true,
+      "label": "负面",
+      "probability": null,
+      "count": 9
+    }
+  ],
+  "state": {
+    "status": 200,
+    "data_ready": true,
+    "valid_rows": 62719,
+    "runs": [
+      "full",
+      "full_bilstm",
+      "full_textcnn",
+      "smoke"
+    ],
+    "default_run": "full"
+  },
+  "runs": {
+    "status": 200,
+    "count": 4,
+    "metrics": [
+      {
+        "name": "full",
+        "accuracy": 0.919324,
+        "macro_f1": 0.919306
+      },
+      {
+        "name": "full_bilstm",
+        "accuracy": 0.914541,
+        "macro_f1": 0.914537
+      },
+      {
+        "name": "full_textcnn",
+        "accuracy": 0.916295,
+        "macro_f1": 0.916293
+      },
+      {
+        "name": "smoke",
+        "accuracy": 0.742,
+        "macro_f1": 0.741453
+      }
+    ]
+  },
+  "all_predictions_ok": true,
+  "no_error_log": true
+}

@@ -1,0 +1,513 @@
+{
+  "generated_at": "2026-12-05 15:16:01",
+  "project": "NLP-2 电商评论情感分析",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "machine": "AMD64"
+  },
+  "preprocessing": {
+    "raw_rows": 62774,
+    "valid_rows": 62719,
+    "splits": {
+      "train": 50175,
+      "val": 6272,
+      "test": 6272,
+      "strategy": "按标签分层 8:1:1，random_state=42"
+    },
+    "vocab_size": 30056,
+    "min_word_freq": 2,
+    "max_seq_len": 128,
+    "token_length": {
+      "mean": 22.0,
+      "median": 13,
+      "p90": 48,
+      "p99": 137,
+      "max": 980
+    },
+    "exempted_stopwords": [
+      "一般",
+      "可以"
+    ],
+    "category_counts": {
+      "平板": 9999,
+      "酒店": 9997,
+      "水果": 9992,
+      "洗发水": 9984,
+      "衣服": 9984,
+      "计算机": 3983,
+      "书籍": 3851,
+      "手机": 2323,
+      "蒙牛": 2033,
+      "热水器": 573
+    }
+  },
+  "runs": {
+    "full": {
+      "model": "bilstm_attn",
+      "num_params": 4112130,
+      "best_epoch": 4,
+      "epochs_run": 8,
+      "accuracy": 0.919324,
+      "macro_f1": 0.919306,
+      "test_loss": 0.237579,
+      "test_size": 6272,
+      "infer_time_sec": 0.39,
+      "train_time_sec": 140.13,
+      "device": "cuda",
+      "confusion_matrix": [
+        [
+          2836,
+          265
+        ],
+        [
+          241,
+          2930
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.9216769580760481,
+          "recall": 0.9145436955820703,
+          "f1": 0.9180964713499514,
+          "support": 3101
+        },
+        "正面": {
+          "precision": 0.917057902973396,
+          "recall": 0.923998738568275,
+          "f1": 0.9205152371976123,
+          "support": 3171
+        }
+      },
+      "cpu_verified": null
+    },
+    "full_bilstm": {
+      "model": "bilstm",
+      "num_params": 4111874,
+      "best_epoch": 5,
+      "epochs_run": 8,
+      "accuracy": 0.914541,
+      "macro_f1": 0.914537,
+      "test_loss": 0.272102,
+      "test_size": 6272,
+      "infer_time_sec": 0.333,
+      "train_time_sec": 60.57,
+      "device": "cuda",
+      "confusion_matrix": [
+        [
+          2847,
+          254
+        ],
+        [
+          282,
+          2889
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.909875359539789,
+          "recall": 0.9180909384069655,
+          "f1": 0.9139646869983948,
+          "support": 3101
+        },
+        "正面": {
+          "precision": 0.9191854915685651,
+          "recall": 0.9110690633869442,
+          "f1": 0.9151092809629395,
+          "support": 3171
+        }
+      },
+      "cpu_verified": null
+    },
+    "full_textcnn": {
+      "model": "textcnn",
+      "num_params": 4001670,
+      "best_epoch": 6,
+      "epochs_run": 8,
+      "accuracy": 0.916295,
+      "macro_f1": 0.916293,
+      "test_loss": 0.256733,
+      "test_size": 6272,
+      "infer_time_sec": 0.098,
+      "train_time_sec": 20.21,
+      "device": "cuda",
+      "confusion_matrix": [
+        [
+          2861,
+          240
+        ],
+        [
+          285,
+          2886
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.9094087730451367,
+          "recall": 0.9226056110931957,
+          "f1": 0.9159596606371058,
+          "support": 3101
+        },
+        "正面": {
+          "precision": 0.9232245681381958,
+          "recall": 0.9101229895931883,
+          "f1": 0.9166269652215341,
+          "support": 3171
+        }
+      },
+      "cpu_verified": null
+    },
+    "smoke": {
+      "model": "bilstm_attn",
+      "num_params": 4112130,
+      "best_epoch": 1,
+      "epochs_run": 1,
+      "accuracy": 0.742,
+      "macro_f1": 0.741453,
+      "test_loss": 0.570544,
+      "test_size": 500,
+      "infer_time_sec": 0.035,
+      "train_time_sec": 0.7,
+      "device": "cuda",
+      "confusion_matrix": [
+        [
+          174,
+          58
+        ],
+        [
+          71,
+          197
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.710204081632653,
+          "recall": 0.75,
+          "f1": 0.7295597484276729,
+          "support": 232
+        },
+        "正面": {
+          "precision": 0.7725490196078432,
+          "recall": 0.7350746268656716,
+          "f1": 0.7533460803059273,
+          "support": 268
+        }
+      },
+      "cpu_verified": null
+    }
+  },
+  "tuning": [
+    {
+      "name": "lr0.0005_h64",
+      "lr": 0.0005,
+      "hidden_dim": 64,
+      "best_epoch": 7,
+      "best_val_macro_f1": 0.92009,
+      "test_accuracy": 0.91773,
+      "test_macro_f1": 0.917683,
+      "num_params": 3946882,
+      "train_time_sec": 77.4,
+      "wall_time_sec": 79.82
+    },
+    {
+      "name": "lr0.0005_h128",
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "best_epoch": 4,
+      "best_val_macro_f1": 0.92041,
+      "test_accuracy": 0.91757,
+      "test_macro_f1": 0.917534,
+      "num_params": 4112130,
+      "train_time_sec": 85.34,
+      "wall_time_sec": 86.18
+    },
+    {
+      "name": "lr0.0005_h256",
+      "lr": 0.0005,
+      "hidden_dim": 256,
+      "best_epoch": 8,
+      "best_val_macro_f1": 0.917356,
+      "test_accuracy": 0.911671,
+      "test_macro_f1": 0.911627,
+      "num_params": 4639234,
+      "train_time_sec": 141.51,
+      "wall_time_sec": 143.86
+    },
+    {
+      "name": "lr0.001_h64",
+      "lr": 0.001,
+      "hidden_dim": 64,
+      "best_epoch": 5,
+      "best_val_macro_f1": 0.921237,
+      "test_accuracy": 0.919324,
+      "test_macro_f1": 0.919323,
+      "num_params": 3946882,
+      "train_time_sec": 105.11,
+      "wall_time_sec": 105.96
+    }
+  ],
+  "tuning_best": {
+    "name": "lr0.001_h64",
+    "lr": 0.001,
+    "hidden_dim": 64,
+    "best_epoch": 5,
+    "best_val_macro_f1": 0.921237,
+    "test_accuracy": 0.919324,
+    "test_macro_f1": 0.919323,
+    "num_params": 3946882,
+    "train_time_sec": 105.11,
+    "wall_time_sec": 105.96
+  },
+  "attention_cases": 6,
+  "browser_training": {
+    "ok": true,
+    "backend": "webgl",
+    "seconds": 12.8,
+    "config": {
+      "epochs": 3,
+      "batch": 64,
+      "lr": 0.001,
+      "filters": 128
+    },
+    "dataset": {
+      "purpose": "浏览器内训练（TensorFlow.js）专用小样本，与 PyTorch 主流程分开记录",
+      "source_csv": "online_shopping_10_cats.csv",
+      "split_seed": 42,
+      "split_policy": "与主流程相同的 8:1:1 分层切分后，再按标签分层抽样",
+      "seq_len": 64,
+      "vocab_size": 8002,
+      "pad_index": 0,
+      "unk_index": 1,
+      "class_names": [
+        "负面",
+        "正面"
+      ],
+      "counts": {
+        "train": 8000,
+        "val": 1500,
+        "test": 1500
+      },
+      "label_dist": {
+        "train": {
+          "0": 3956,
+          "1": 4044
+        },
+        "val": {
+          "0": 742,
+          "1": 758
+        },
+        "test": {
+          "0": 742,
+          "1": 758
+        }
+      },
+      "max_word_len": 10,
+      "exempted_stopwords": [
+        "一般",
+        "可以"
+      ],
+      "bytes": {
+        "train_X_bytes": 1024000,
+        "train_y_bytes": 8000,
+        "val_X_bytes": 192000,
+        "val_y_bytes": 1500,
+        "test_X_bytes": 192000,
+        "test_y_bytes": 1500,
+        "vocab_bytes": 81176
+      },
+      "endianness": "little",
+      "dtypes": {
+        "X": "uint16",
+        "y": "uint8"
+      }
+    },
+    "metrics": {
+      "accuracy": 0.896,
+      "macro_f1": 0.8959104367135455,
+      "confusion": [
+        [
+          694,
+          48
+        ],
+        [
+          108,
+          650
+        ]
+      ]
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.48755475878715515,
+        "acc": 0.7691250443458557,
+        "val_loss": 0.3015124499797821,
+        "val_acc": 0.8806666731834412,
+        "val_f1": 0.8804557906814288
+      },
+      {
+        "epoch": 2,
+        "loss": 0.23102010786533356,
+        "acc": 0.9106250405311584,
+        "val_loss": 0.2538776099681854,
+        "val_acc": 0.8939999938011169,
+        "val_f1": 0.8939829901597545
+      },
+      {
+        "epoch": 3,
+        "loss": 0.140840083360672,
+        "acc": 0.9536250233650208,
+        "val_loss": 0.25765475630760193,
+        "val_acc": 0.8973333239555359,
+        "val_f1": 0.8973185472041307
+      }
+    ],
+    "render_check": {
+      "metric_cards": 4,
+      "val_cards": 4,
+      "pred_rows": 4,
+      "log_lines": 13,
+      "loss_canvas_ink": 66,
+      "acc_canvas_ink": 74,
+      "status_text": "训练完成 · 测试 Macro-F1 0.8959"
+    },
+    "screenshot": "browser_training_selftest.png"
+  },
+  "live_api": {
+    "ok": true,
+    "base_url": "http://127.0.0.1:8791",
+    "startup_seconds": 4.11,
+    "predictions": [
+      {
+        "sample": "先夸后贬的转折句",
+        "text": "外观挺好看的，但用两天就卡顿，续航也不行，有点后悔。",
+        "status": 200,
+        "ok": true,
+        "label": "正面",
+        "probability": null,
+        "count": 10
+      },
+      {
+        "sample": "明确好评",
+        "text": "东西收到了，质量很好，物流也快，下次还会回购。",
+        "status": 200,
+        "ok": true,
+        "label": "正面",
+        "probability": null,
+        "count": 10
+      },
+      {
+        "sample": "明确差评",
+        "text": "太差了，做工粗糙，用了一次就坏了，客服还不理人。",
+        "status": 200,
+        "ok": true,
+        "label": "负面",
+        "probability": null,
+        "count": 9
+      }
+    ],
+    "runs_listed": {
+      "status": 200,
+      "count": 4,
+      "metrics": [
+        {
+          "name": "full",
+          "accuracy": 0.919324,
+          "macro_f1": 0.919306
+        },
+        {
+          "name": "full_bilstm",
+          "accuracy": 0.914541,
+          "macro_f1": 0.914537
+        },
+        {
+          "name": "full_textcnn",
+          "accuracy": 0.916295,
+          "macro_f1": 0.916293
+        },
+        {
+          "name": "smoke",
+          "accuracy": 0.742,
+          "macro_f1": 0.741453
+        }
+      ]
+    }
+  },
+  "static_site": {
+    "ok": true,
+    "markup": {
+      "browser_section": true,
+      "browser_nav_button": true,
+      "loads_browser_trainer": true,
+      "nine_sections_ok": true
+    },
+    "browser": {
+      "attempted": true,
+      "ok": true,
+      "fetched_tfjs": true,
+      "fetched_dataset": true,
+      "requests": 19,
+      "sample": [
+        "/app.js",
+        "/assets/preprocessing/category_distribution.png",
+        "/assets/preprocessing/length_distribution.png",
+        "/browser_trainer.js",
+        "/data/meta.json",
+        "/data/test_X.bin",
+        "/data/test_y.bin",
+        "/data/train_X.bin",
+        "/data/train_y.bin",
+        "/data/val_X.bin",
+        "/data/val_y.bin",
+        "/data/vocab.json"
+      ],
+      "screenshot": {
+        "path": "static_site.png",
+        "bytes": 199625,
+        "size": "1280x1700",
+        "distinct_colors": 7019,
+        "dark_ratio": 0.047,
+        "ok": true
+      }
+    }
+  },
+  "checks": {
+    "unit_tests": {
+      "cmd": [
+        "E:\\作业们\\电商评论情感分析\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q"
+      ],
+      "ok": true,
+      "returncode": 0,
+      "seconds": 5.2,
+      "tail": [
+        "tests/test_data_loader.py::test_tokenize_filters_stopwords",
+        "  E:\\作业们\\电商评论情感分析\\venv\\Lib\\site-packages\\jieba\\_compat.py:18: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html",
+        "    import pkg_resources",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "15 passed, 1 warning in 4.11s"
+      ]
+    },
+    "notebooks": {
+      "cmd": [
+        "E:\\作业们\\电商评论情感分析\\venv\\Scripts\\python.exe",
+        "tools/check_notebooks.py"
+      ],
+      "ok": true,
+      "returncode": 0,
+      "seconds": 16.0,
+      "tail": [
+        "  ok cell 7: 误判结构：把负面当正面 265 条（漏报差评，业务上代价更高）；把正面当负面 241 条。",
+        "  ok cell 9: [display] E:\\作业们\\电商评论情感分析_终版\\outputs\\training\\full\\confusion_matrix.png",
+        "  ok cell 11: 最佳轮之后验证损失上升 0.1499，训练损失继续下降 (0.1120 → 0.0349)：这是「训练集记住了、验证集变差」的标准过拟合形态，所以交付用最佳轮权重而不是最后一轮。",
+        "  执行 6 个单元，跳过 0 个",
+        "",
+        "结果：4/4 个 notebook 全部单元通过"
+      ]
+    }
+  },
+  "ok": true
+}

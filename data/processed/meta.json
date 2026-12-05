@@ -1,0 +1,52 @@
+{
+  "source_csv": "online_shopping_10_cats.csv",
+  "raw_rows": 62774,
+  "valid_rows": 62719,
+  "max_seq_len": 128,
+  "min_word_freq": 2,
+  "vocab_size": 30056,
+  "num_classes": 2,
+  "class_names": [
+    "负面",
+    "正面"
+  ],
+  "train_size": 50175,
+  "val_size": 6272,
+  "test_size": 6272,
+  "label_dist_train": {
+    "0": 24810,
+    "1": 25365
+  },
+  "label_dist_val": {
+    "0": 3101,
+    "1": 3171
+  },
+  "label_dist_test": {
+    "0": 3101,
+    "1": 3171
+  },
+  "category_counts": {
+    "平板": 9999,
+    "酒店": 9997,
+    "水果": 9992,
+    "洗发水": 9984,
+    "衣服": 9984,
+    "计算机": 3983,
+    "书籍": 3851,
+    "手机": 2323,
+    "蒙牛": 2033,
+    "热水器": 573
+  },
+  "token_length": {
+    "mean": 22.0,
+    "median": 13,
+    "p90": 48,
+    "p99": 137,
+    "max": 980
+  },
+  "exempted_stopwords": [
+    "一般",
+    "可以"
+  ],
+  "seed": 42
+}

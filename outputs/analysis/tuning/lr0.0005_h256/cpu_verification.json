@@ -1,0 +1,11 @@
+{
+  "checked": true,
+  "samples": 32,
+  "train_device": "cuda",
+  "max_abs_diff": 8.852e-05,
+  "prediction_agreement": 1.0,
+  "same_predictions": true,
+  "tolerance": 0.001,
+  "passed": true,
+  "note": "GPU 与 CPU 的浮点累加顺序不同，允许 1e-3 内的概率差异；预测类别必须完全一致。"
+}

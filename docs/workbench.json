@@ -1,0 +1,623 @@
+{
+  "generated_at": "2026-12-05 14:25:00",
+  "data": {
+    "ready": true,
+    "meta": {
+      "source_csv": "online_shopping_10_cats.csv",
+      "raw_rows": 62774,
+      "valid_rows": 62719,
+      "max_seq_len": 128,
+      "min_word_freq": 2,
+      "vocab_size": 30056,
+      "num_classes": 2,
+      "class_names": [
+        "负面",
+        "正面"
+      ],
+      "train_size": 50175,
+      "val_size": 6272,
+      "test_size": 6272,
+      "label_dist_train": {
+        "0": 24810,
+        "1": 25365
+      },
+      "label_dist_val": {
+        "0": 3101,
+        "1": 3171
+      },
+      "label_dist_test": {
+        "0": 3101,
+        "1": 3171
+      },
+      "category_counts": {
+        "平板": 9999,
+        "酒店": 9997,
+        "水果": 9992,
+        "洗发水": 9984,
+        "衣服": 9984,
+        "计算机": 3983,
+        "书籍": 3851,
+        "手机": 2323,
+        "蒙牛": 2033,
+        "热水器": 573
+      },
+      "token_length": {
+        "mean": 22.0,
+        "median": 13,
+        "p90": 48,
+        "p99": 137,
+        "max": 980
+      },
+      "exempted_stopwords": [
+        "一般",
+        "可以"
+      ],
+      "seed": 42
+    }
+  },
+  "runs": [
+    {
+      "name": "full",
+      "model": "bilstm_attn",
+      "model_title": "BiLSTM + Attention",
+      "mode": "full",
+      "device": "cuda",
+      "best_epoch": 4,
+      "accuracy": 0.919324,
+      "macro_f1": 0.919306,
+      "infer_time_sec": 0.39,
+      "confusion_matrix": [
+        [
+          2836,
+          265
+        ],
+        [
+          241,
+          2930
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.9216769580760481,
+          "recall": 0.9145436955820703,
+          "f1": 0.9180964713499514,
+          "support": 3101
+        },
+        "正面": {
+          "precision": 0.917057902973396,
+          "recall": 0.923998738568275,
+          "f1": 0.9205152371976123,
+          "support": 3171
+        }
+      },
+      "test_size": 6272,
+      "epochs_run": 8,
+      "train_time_sec": 140.13,
+      "history": {
+        "train_loss": [
+          0.3189916157541313,
+          0.19927619588838386,
+          0.1476536934483865,
+          0.11202920307760282,
+          0.08000750005779779,
+          0.055687891083626116,
+          0.03945163722043763,
+          0.0349155161196972
+        ],
+        "val_loss": [
+          0.2439947274266457,
+          0.22371071972409073,
+          0.222151946656558,
+          0.23159226881606237,
+          0.2741984913543779,
+          0.32564068509607896,
+          0.37426599160749086,
+          0.3815227132670733
+        ],
+        "train_acc": [
+          0.8651718983557548,
+          0.9252217239661186,
+          0.947902341803687,
+          0.9619332336821126,
+          0.9746287992027902,
+          0.9833582461385152,
+          0.9886596910812158,
+          0.9898156452416542
+        ],
+        "val_acc": [
+          0.9084821428571429,
+          0.9180484693877551,
+          0.9167729591836735,
+          0.9215561224489796,
+          0.915656887755102,
+          0.9127869897959183,
+          0.9113520408163265,
+          0.9147002551020408
+        ],
+        "val_macro_f1": [
+          0.9084821056339261,
+          0.9180121544555826,
+          0.9167173979070884,
+          0.9215328563669318,
+          0.9156568341534954,
+          0.9127869875789005,
+          0.9112756807630995,
+          0.9146754220782483
+        ],
+        "epoch_time_sec": [
+          32.72,
+          10.86,
+          43.63,
+          10.61,
+          10.61,
+          10.67,
+          10.56,
+          10.43
+        ]
+      },
+      "cpu_check": {
+        "checked": true,
+        "samples": 32,
+        "train_device": "cuda",
+        "max_abs_diff": 0.00022466,
+        "prediction_agreement": 1.0,
+        "same_predictions": true,
+        "tolerance": 0.001,
+        "passed": true,
+        "note": "GPU 与 CPU 的浮点累加顺序不同，允许 1e-3 内的概率差异；预测类别必须完全一致。"
+      },
+      "param_count": 4112130,
+      "config": {
+        "model": "bilstm_attn",
+        "model_title": "BiLSTM + Attention",
+        "vocab_size": 30056,
+        "max_seq_len": 128,
+        "num_classes": 2,
+        "class_names": [
+          "负面",
+          "正面"
+        ],
+        "embed_dim": 128,
+        "hidden_dim": 128,
+        "dropout": 0.5,
+        "best_epoch": 4,
+        "best_val_macro_f1": 0.921533,
+        "decision_rule": "取类别概率较高者 (argmax)",
+        "pad_index": 0,
+        "unk_index": 1,
+        "trained_with": {
+          "mode": "full",
+          "device": "cuda",
+          "batch_size": 128,
+          "lr": 0.001,
+          "epochs": 8,
+          "seed": 42
+        },
+        "num_params": 4112130
+      },
+      "model_bytes": 16451404,
+      "files": {
+        "best_model.pt": true,
+        "model_config.json": true,
+        "training_history.json": true,
+        "training_curves.png": true,
+        "test_metrics.json": true,
+        "confusion_matrix.png": true,
+        "cpu_verification.json": true
+      },
+      "mtime": ""
+    },
+    {
+      "name": "full_bilstm",
+      "model": "bilstm",
+      "model_title": "BiLSTM",
+      "mode": "full",
+      "device": "cuda",
+      "best_epoch": 5,
+      "accuracy": 0.914541,
+      "macro_f1": 0.914537,
+      "infer_time_sec": 0.333,
+      "confusion_matrix": [
+        [
+          2847,
+          254
+        ],
+        [
+          282,
+          2889
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.909875359539789,
+          "recall": 0.9180909384069655,
+          "f1": 0.9139646869983948,
+          "support": 3101
+        },
+        "正面": {
+          "precision": 0.9191854915685651,
+          "recall": 0.9110690633869442,
+          "f1": 0.9151092809629395,
+          "support": 3171
+        }
+      },
+      "test_size": 6272,
+      "epochs_run": 8,
+      "train_time_sec": 60.57,
+      "history": {
+        "train_loss": [
+          0.3301137857123519,
+          0.20424408217835438,
+          0.15138925058157454,
+          0.11298005013277,
+          0.07983509142005628,
+          0.059893606297772024,
+          0.04574771087377239,
+          0.030657254843255686
+        ],
+        "val_loss": [
+          0.25232338205892213,
+          0.22571152174959377,
+          0.23424149411065237,
+          0.25588720443905616,
+          0.26441996818294333,
+          0.315818114244208,
+          0.3395948604661591,
+          0.367378406682793
+        ],
+        "train_acc": [
+          0.8569407075236671,
+          0.9237269556552068,
+          0.9463477827603388,
+          0.9613951170901843,
+          0.9747085201793722,
+          0.9814250124564026,
+          0.9853114100647733,
+          0.9906925759840558
+        ],
+        "val_acc": [
+          0.9013073979591837,
+          0.9153380102040817,
+          0.9140625,
+          0.9154974489795918,
+          0.9169323979591837,
+          0.9148596938775511,
+          0.9153380102040817,
+          0.9126275510204082
+        ],
+        "val_macro_f1": [
+          0.9012157881086634,
+          0.9153379908345562,
+          0.9140623230475706,
+          0.9154367770243319,
+          0.9169323789544328,
+          0.9148588281374881,
+          0.9152849281293485,
+          0.9125888339331891
+        ],
+        "epoch_time_sec": [
+          7.94,
+          7.52,
+          7.53,
+          7.49,
+          7.52,
+          7.58,
+          7.47,
+          7.46
+        ]
+      },
+      "cpu_check": {
+        "checked": true,
+        "samples": 32,
+        "train_device": "cuda",
+        "max_abs_diff": 8.656e-05,
+        "prediction_agreement": 1.0,
+        "same_predictions": true,
+        "tolerance": 0.001,
+        "passed": true,
+        "note": "GPU 与 CPU 的浮点累加顺序不同，允许 1e-3 内的概率差异；预测类别必须完全一致。"
+      },
+      "param_count": 4111874,
+      "config": {
+        "model": "bilstm",
+        "model_title": "BiLSTM",
+        "vocab_size": 30056,
+        "max_seq_len": 128,
+        "num_classes": 2,
+        "class_names": [
+          "负面",
+          "正面"
+        ],
+        "embed_dim": 128,
+        "hidden_dim": 128,
+        "dropout": 0.5,
+        "best_epoch": 5,
+        "best_val_macro_f1": 0.916932,
+        "decision_rule": "取类别概率较高者 (argmax)",
+        "pad_index": 0,
+        "unk_index": 1,
+        "trained_with": {
+          "mode": "full",
+          "device": "cuda",
+          "batch_size": 128,
+          "lr": 0.001,
+          "epochs": 8,
+          "seed": 42
+        },
+        "num_params": 4111874
+      },
+      "model_bytes": 16450064,
+      "files": {
+        "best_model.pt": true,
+        "model_config.json": true,
+        "training_history.json": true,
+        "training_curves.png": true,
+        "test_metrics.json": true,
+        "confusion_matrix.png": true,
+        "cpu_verification.json": true
+      },
+      "mtime": ""
+    },
+    {
+      "name": "full_textcnn",
+      "model": "textcnn",
+      "model_title": "TextCNN",
+      "mode": "full",
+      "device": "cuda",
+      "best_epoch": 6,
+      "accuracy": 0.916295,
+      "macro_f1": 0.916293,
+      "infer_time_sec": 0.098,
+      "confusion_matrix": [
+        [
+          2861,
+          240
+        ],
+        [
+          285,
+          2886
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.9094087730451367,
+          "recall": 0.9226056110931957,
+          "f1": 0.9159596606371058,
+          "support": 3101
+        },
+        "正面": {
+          "precision": 0.9232245681381958,
+          "recall": 0.9101229895931883,
+          "f1": 0.9166269652215341,
+          "support": 3171
+        }
+      },
+      "test_size": 6272,
+      "epochs_run": 8,
+      "train_time_sec": 20.21,
+      "history": {
+        "train_loss": [
+          0.39797094082380924,
+          0.2672339283184561,
+          0.21286186797498885,
+          0.17568286335551447,
+          0.150020587086143,
+          0.12530382136860235,
+          0.10916744210438521,
+          0.09571440273603517
+        ],
+        "val_loss": [
+          0.28122927035604206,
+          0.24925932561864658,
+          0.25960948713579957,
+          0.22792875493059353,
+          0.24449915454095725,
+          0.23962540422775308,
+          0.2580006408448122,
+          0.2697613304670976
+        ],
+        "train_acc": [
+          0.8177578475336322,
+          0.8930941704035874,
+          0.9183657199800698,
+          0.9349476831091181,
+          0.9449925261584454,
+          0.9555754857997011,
+          0.9603786746387644,
+          0.966616841056303
+        ],
+        "val_acc": [
+          0.8914221938775511,
+          0.9067283163265306,
+          0.9001913265306123,
+          0.9177295918367347,
+          0.9113520408163265,
+          0.9190051020408163,
+          0.9185267857142857,
+          0.915656887755102
+        ],
+        "val_macro_f1": [
+          0.8913541168664526,
+          0.9066380705384451,
+          0.899846540634081,
+          0.9177295834712408,
+          0.9112448161716611,
+          0.9190050279185888,
+          0.9185157472842858,
+          0.9156233734603766
+        ],
+        "epoch_time_sec": [
+          2.81,
+          2.48,
+          2.47,
+          2.48,
+          2.48,
+          2.47,
+          2.48,
+          2.47
+        ]
+      },
+      "cpu_check": {
+        "checked": true,
+        "samples": 32,
+        "train_device": "cuda",
+        "max_abs_diff": 9.245e-05,
+        "prediction_agreement": 1.0,
+        "same_predictions": true,
+        "tolerance": 0.001,
+        "passed": true,
+        "note": "GPU 与 CPU 的浮点累加顺序不同，允许 1e-3 内的概率差异；预测类别必须完全一致。"
+      },
+      "param_count": 4001670,
+      "config": {
+        "model": "textcnn",
+        "model_title": "TextCNN",
+        "vocab_size": 30056,
+        "max_seq_len": 128,
+        "num_classes": 2,
+        "class_names": [
+          "负面",
+          "正面"
+        ],
+        "embed_dim": 128,
+        "hidden_dim": 128,
+        "dropout": 0.5,
+        "best_epoch": 6,
+        "best_val_macro_f1": 0.919005,
+        "decision_rule": "取类别概率较高者 (argmax)",
+        "pad_index": 0,
+        "unk_index": 1,
+        "trained_with": {
+          "mode": "full",
+          "device": "cuda",
+          "batch_size": 128,
+          "lr": 0.001,
+          "epochs": 8,
+          "seed": 42
+        },
+        "num_params": 4001670
+      },
+      "model_bytes": 16009916,
+      "files": {
+        "best_model.pt": true,
+        "model_config.json": true,
+        "training_history.json": true,
+        "training_curves.png": true,
+        "test_metrics.json": true,
+        "confusion_matrix.png": true,
+        "cpu_verification.json": true
+      },
+      "mtime": ""
+    },
+    {
+      "name": "smoke",
+      "model": "bilstm_attn",
+      "model_title": "BiLSTM + Attention",
+      "mode": "smoke",
+      "device": "cuda",
+      "best_epoch": 1,
+      "accuracy": 0.742,
+      "macro_f1": 0.741453,
+      "infer_time_sec": 0.033,
+      "confusion_matrix": [
+        [
+          174,
+          58
+        ],
+        [
+          71,
+          197
+        ]
+      ],
+      "per_class": {
+        "负面": {
+          "precision": 0.710204081632653,
+          "recall": 0.75,
+          "f1": 0.7295597484276729,
+          "support": 232
+        },
+        "正面": {
+          "precision": 0.7725490196078432,
+          "recall": 0.7350746268656716,
+          "f1": 0.7533460803059273,
+          "support": 268
+        }
+      },
+      "test_size": 500,
+      "epochs_run": 1,
+      "train_time_sec": 0.71,
+      "history": {
+        "train_loss": [
+          0.6448121662139893
+        ],
+        "val_loss": [
+          0.590255177974701
+        ],
+        "train_acc": [
+          0.685
+        ],
+        "val_acc": [
+          0.732
+        ],
+        "val_macro_f1": [
+          0.7317252866935742
+        ],
+        "epoch_time_sec": [
+          0.7
+        ]
+      },
+      "cpu_check": {
+        "checked": true,
+        "samples": 32,
+        "train_device": "cuda",
+        "max_abs_diff": 3.847e-05,
+        "prediction_agreement": 1.0,
+        "same_predictions": true,
+        "tolerance": 0.001,
+        "passed": true,
+        "note": "GPU 与 CPU 的浮点累加顺序不同，允许 1e-3 内的概率差异；预测类别必须完全一致。"
+      },
+      "param_count": 4112130,
+      "config": {
+        "model": "bilstm_attn",
+        "model_title": "BiLSTM + Attention",
+        "vocab_size": 30056,
+        "max_seq_len": 128,
+        "num_classes": 2,
+        "class_names": [
+          "负面",
+          "正面"
+        ],
+        "embed_dim": 128,
+        "hidden_dim": 128,
+        "dropout": 0.5,
+        "num_params": 4112130,
+        "best_epoch": 1,
+        "best_val_macro_f1": 0.731725,
+        "decision_rule": "取类别概率较高者 (argmax)",
+        "pad_index": 0,
+        "unk_index": 1,
+        "trained_with": {
+          "mode": "smoke",
+          "device": "cuda",
+          "batch_size": 128,
+          "lr": 0.001,
+          "epochs": 1,
+          "seed": 42
+        }
+      },
+      "model_bytes": 16451404,
+      "files": {
+        "best_model.pt": true,
+        "model_config.json": true,
+        "training_history.json": true,
+        "training_curves.png": true,
+        "test_metrics.json": true,
+        "confusion_matrix.png": true,
+        "cpu_verification.json": true
+      },
+      "mtime": ""
+    }
+  ],
+  "default_run": "full"
+}

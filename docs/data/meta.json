@@ -1,0 +1,52 @@
+{
+  "purpose": "浏览器内训练（TensorFlow.js）专用小样本，与 PyTorch 主流程分开记录",
+  "source_csv": "online_shopping_10_cats.csv",
+  "split_seed": 42,
+  "split_policy": "与主流程相同的 8:1:1 分层切分后，再按标签分层抽样",
+  "seq_len": 64,
+  "vocab_size": 8002,
+  "pad_index": 0,
+  "unk_index": 1,
+  "class_names": [
+    "负面",
+    "正面"
+  ],
+  "counts": {
+    "train": 8000,
+    "val": 1500,
+    "test": 1500
+  },
+  "label_dist": {
+    "train": {
+      "0": 3956,
+      "1": 4044
+    },
+    "val": {
+      "0": 742,
+      "1": 758
+    },
+    "test": {
+      "0": 742,
+      "1": 758
+    }
+  },
+  "max_word_len": 10,
+  "exempted_stopwords": [
+    "一般",
+    "可以"
+  ],
+  "bytes": {
+    "train_X_bytes": 1024000,
+    "train_y_bytes": 8000,
+    "val_X_bytes": 192000,
+    "val_y_bytes": 1500,
+    "test_X_bytes": 192000,
+    "test_y_bytes": 1500,
+    "vocab_bytes": 81176
+  },
+  "endianness": "little",
+  "dtypes": {
+    "X": "uint16",
+    "y": "uint8"
+  }
+}

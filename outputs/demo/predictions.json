@@ -1,0 +1,153 @@
+{
+  "run": "full",
+  "model": "BiLSTM + Attention",
+  "samples": 12,
+  "correct": 11,
+  "accuracy": 0.9167,
+  "predictions": [
+    {
+      "review": "这款手机用了一个月了，电池续航特别棒，拍照也很清晰，系统流畅，非常满意！",
+      "gold": "正面",
+      "pred": "正面",
+      "confidence": 0.999915,
+      "correct": true,
+      "top_tokens": [
+        "清晰",
+        "很",
+        "流畅"
+      ]
+    },
+    {
+      "review": "衣服质量很好，面料舒服，尺码标准，物流也快，五星好评！",
+      "gold": "正面",
+      "pred": "正面",
+      "confidence": 0.971942,
+      "correct": true,
+      "top_tokens": [
+        "面料",
+        "质量",
+        "很"
+      ]
+    },
+    {
+      "review": "水果很新鲜，甜度刚好，包装完整没有坏果，下次还会回购。",
+      "gold": "正面",
+      "pred": "正面",
+      "confidence": 0.999803,
+      "correct": true,
+      "top_tokens": [
+        "很",
+        "下次",
+        "甜度"
+      ]
+    },
+    {
+      "review": "酒店位置很好，前台服务热情，房间干净整洁，早餐也很丰富。",
+      "gold": "正面",
+      "pred": "正面",
+      "confidence": 0.998856,
+      "correct": true,
+      "top_tokens": [
+        "早餐",
+        "服务",
+        "整洁"
+      ]
+    },
+    {
+      "review": "洗发水味道好闻，用完头发很顺滑，性价比很高。",
+      "gold": "正面",
+      "pred": "正面",
+      "confidence": 0.986841,
+      "correct": true,
+      "top_tokens": [
+        "高",
+        "很",
+        "性价比"
+      ]
+    },
+    {
+      "review": "质量太差了，收到货就发现外壳有划痕，客服还一直推脱，再也不会买了。",
+      "gold": "负面",
+      "pred": "负面",
+      "confidence": 0.999853,
+      "correct": true,
+      "top_tokens": [
+        "太差",
+        "质量",
+        "划痕"
+      ]
+    },
+    {
+      "review": "衣服有色差，面料很粗糙，穿着扎人，完全和图片不一样，退货！",
+      "gold": "负面",
+      "pred": "负面",
+      "confidence": 0.995915,
+      "correct": true,
+      "top_tokens": [
+        "衣服",
+        "色差",
+        "完全"
+      ]
+    },
+    {
+      "review": "水果送来都烂了，还有一股怪味，联系客服也没人理，非常失望。",
+      "gold": "负面",
+      "pred": "负面",
+      "confidence": 0.999774,
+      "correct": true,
+      "top_tokens": [
+        "客服",
+        "怪味",
+        "联系"
+      ]
+    },
+    {
+      "review": "酒店房间太小，隔音差，半夜被吵醒，根本不值这个价格。",
+      "gold": "负面",
+      "pred": "负面",
+      "confidence": 0.999972,
+      "correct": true,
+      "top_tokens": [
+        "差",
+        "半夜",
+        "隔音"
+      ]
+    },
+    {
+      "review": "平板刚用两天就开不了机，售后还要我自己出运费，太坑了。",
+      "gold": "负面",
+      "pred": "负面",
+      "confidence": 0.999812,
+      "correct": true,
+      "top_tokens": [
+        "不了",
+        "机",
+        "售后"
+      ]
+    },
+    {
+      "review": "酒店房间太小，性价比不是很好，越靠北，没有办法，南方酒店性价比好！",
+      "gold": "正面",
+      "pred": "负面",
+      "confidence": 0.940208,
+      "correct": false,
+      "top_tokens": [
+        "性价比",
+        "酒店",
+        "好"
+      ]
+    },
+    {
+      "review": "东西还可以，用得还行，就是包装有点简陋。",
+      "gold": "正面",
+      "pred": "正面",
+      "confidence": 0.94957,
+      "correct": true,
+      "top_tokens": [
+        "可以",
+        "还行",
+        "还"
+      ]
+    }
+  ]
+}
