@@ -150,7 +150,7 @@ setup_training.cmd
 
 ### 在一台全新的电脑上运行
 
-仓库里已经带了**原始数据 `data/online_shopping_10_cats.csv`、停用词表、词表 `word2idx.json` 和四个训练好的 `best_model.pt`**，所以换机器不需要再下载数据集，也不需要重新训练就能直接推理：
+仓库里已经带了**原始数据 `data/online_shopping_10_cats.csv`、停用词表、词表 `word2idx.json` 和主模型权重 `outputs/training/full/best_model.pt`**，所以换机器不需要再下载数据集，也不需要重新训练就能直接推理（另外三个对照 run 只保留指标与曲线，权重未入库，需要时可重新训练）：
 
 | 想做的事 | 需要什么 | 命令 |
 | --- | --- | --- |
@@ -194,6 +194,8 @@ python3 -m venv .venv
 | `test_metrics.json` | 独立测试集指标、混淆矩阵、分类别指标、推理耗时 |
 | `confusion_matrix.png` | 混淆矩阵图 |
 | `cpu_verification.json` | CPU 与训练设备的输出一致性检查 |
+
+> 为控制仓库体积（约 36 MB），只有主模型 `outputs/training/full/best_model.pt` 保留了权重；`smoke`、`full_textcnn`、`full_bilstm` 三个对照 run 保留其余 6 个文件，指标与曲线都可用，权重可用 `train_sentiment.py --mode full --models textcnn` 重新训练得到。
 
 ---
 
