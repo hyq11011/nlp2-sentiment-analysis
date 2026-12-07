@@ -1,5 +1,14 @@
 # NLP-2 电商评论情感分析
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1%2Bcu121-EE4C2C?logo=pytorch&logoColor=white)
+![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-4.22-FF6F00?logo=tensorflow&logoColor=white)
+![Notebooks](https://img.shields.io/badge/Notebooks-4-F37626?logo=jupyter&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-3DA639)
+![Demo](https://img.shields.io/badge/Demo-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)
+
+**在线演示（免安装，浏览器直接跑）**：<https://hyq11011.github.io/nlp2-sentiment-analysis/>
+
 中文电商评论的正负情感二分类：从 6.2 万条真实评论出发，完成数据清洗、分词去停用词、分层切分与词表构建，训练 **TextCNN / BiLSTM / BiLSTM+Attention** 三种模型，并在本地网页工作台（左侧七项功能导航）上提供数据管理、模型配置、训练管理、模型管理、结果评估、推理预测、浏览器训练七个功能区。
 
 全部流程离线可复现：数据、词表、权重都在项目目录内，演示服务只监听本机，不依赖任何外部 API。
