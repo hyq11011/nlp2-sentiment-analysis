@@ -20,6 +20,18 @@
 
 ---
 
+## 项目预览
+
+<img src="outputs/demo/static_site.png" width="860" alt="本地网页工作台：左侧七项功能导航">
+
+工作台左侧七项导航：数据管理、模型配置、训练管理、模型管理、结果评估、推理预测、浏览器训练。
+
+| 浏览器内训练（TensorFlow.js，不装环境） | 注意力热力图（BiLSTM+Attention） |
+| :---: | :---: |
+| <img src="outputs/demo/browser_training_selftest.png" width="420" alt="浏览器内训练实测截图"> | <img src="outputs/analysis/attention_heatmap.png" width="420" alt="注意力热力图"> |
+
+---
+
 ## 一、答辩三步指引
 
 1. 双击 `start_demo.cmd`，等终端打印 `电商评论情感分析演示已启动： http://127.0.0.1:8765/`
