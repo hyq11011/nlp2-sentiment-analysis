@@ -376,6 +376,7 @@ python build_pages.py
 │  ├─ training/{smoke,full,full_textcnn,full_bilstm}/
 │  ├─ analysis/              超参网格、注意力样本与热力图
 │  ├─ demo/                  predictions.json / 浏览器与接口取证
+│  ├─ legacy/bert_15epoch/   早期 BERT 对照实验证据（result json / 训练日志 / 曲线 / 脚本）
 │  └─ defense/               PPT / 报告 / 录屏脚本 / 代码 zip / 热力图
 └─ docs/                     静态站点（GitHub Pages 用）
 ```

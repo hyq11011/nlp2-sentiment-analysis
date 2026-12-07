@@ -1,0 +1,90 @@
+﻿python.exe : E:\作业们\电商评论情感分析\venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub
+` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in
+ E:\作业们\电商评论情感分析\pretrained\hf_cache\models--bert-base-chinese. Caching files will still work but in a degraded version
+ that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNI
+NG` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+所在位置 行:3 字符: 1
++ & $py "E:\作业们\电商评论情感分析\models\train_bert.py" 2>&1 | Out-File -FilePat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\作业们\电商评论情感分析...he#limitations.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In ord
+er to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-
+device-for-development
+  warnings.warn(message)
+Error while downloading from https://hf-mirror.com/bert-base-chinese/resolve/main/vocab.txt: HTTPSConnectionPool(host='
+hf-mirror.com', port=443): Read timed out.
+Trying to resume download...
+Device: cuda
+HF_HOME: E:\作业们\电商评论情感分析\pretrained\hf_cache
+加载并切分原始文本数据...
+train=50179 val=6272 test=6273
+下载/加载分词器与预训练模型: bert-base-chinese ...
+  epoch1 step0/3137 loss=0.7697
+  epoch1 step200/3137 loss=0.1786
+  epoch1 step400/3137 loss=0.4984
+  epoch1 step600/3137 loss=0.0235
+  epoch1 step800/3137 loss=0.4531
+  epoch1 step1000/3137 loss=0.2579
+  epoch1 step1200/3137 loss=0.4518
+  epoch1 step1400/3137 loss=0.2527
+  epoch1 step1600/3137 loss=0.0844
+  epoch1 step1800/3137 loss=0.0376
+  epoch1 step2000/3137 loss=0.2139
+  epoch1 step2200/3137 loss=0.0061
+  epoch1 step2400/3137 loss=0.1299
+  epoch1 step2600/3137 loss=0.0954
+  epoch1 step2800/3137 loss=0.1978
+  epoch1 step3000/3137 loss=0.0300
+Epoch 1/3 | train_loss=0.2109 train_acc=0.9335 | val_loss=0.1831 val_acc=0.9428 val_macroF1=0.9427 | time=765.2s
+  epoch2 step0/3137 loss=0.3556
+  epoch2 step200/3137 loss=0.2603
+  epoch2 step400/3137 loss=0.3728
+  epoch2 step600/3137 loss=0.4248
+  epoch2 step800/3137 loss=0.1783
+  epoch2 step1000/3137 loss=0.0606
+  epoch2 step1200/3137 loss=0.9226
+  epoch2 step1400/3137 loss=0.0143
+  epoch2 step1600/3137 loss=0.2858
+  epoch2 step1800/3137 loss=0.0111
+  epoch2 step2000/3137 loss=0.3746
+  epoch2 step2200/3137 loss=0.0022
+  epoch2 step2400/3137 loss=0.4272
+  epoch2 step2600/3137 loss=0.0466
+  epoch2 step2800/3137 loss=0.2476
+  epoch2 step3000/3137 loss=0.1924
+Epoch 2/3 | train_loss=0.1519 train_acc=0.9578 | val_loss=0.1934 val_acc=0.9469 val_macroF1=0.9469 | time=766.5s
+  epoch3 step0/3137 loss=0.0398
+  epoch3 step200/3137 loss=0.0234
+  epoch3 step400/3137 loss=0.0030
+  epoch3 step600/3137 loss=0.7606
+  epoch3 step800/3137 loss=0.0047
+  epoch3 step1000/3137 loss=0.0098
+  epoch3 step1200/3137 loss=0.0044
+  epoch3 step1400/3137 loss=0.1095
+  epoch3 step1600/3137 loss=0.0213
+  epoch3 step1800/3137 loss=0.2219
+  epoch3 step2000/3137 loss=0.0033
+  epoch3 step2200/3137 loss=0.2832
+  epoch3 step2400/3137 loss=0.0115
+  epoch3 step2600/3137 loss=0.0072
+  epoch3 step2800/3137 loss=0.0126
+  epoch3 step3000/3137 loss=0.3290
+Epoch 3/3 | train_loss=0.1164 train_acc=0.9701 | val_loss=0.2258 val_acc=0.9456 val_macroF1=0.9456 | time=755.4s
+=== 加载最优BERT模型，在测试集上评估 ===
+Test Loss=0.1953 Test Acc=0.9472 Test Macro-F1=0.9472 Infer Time(all test)=25.62s
+              precision    recall  f1-score   support
+
+          负面     0.9299    0.9662    0.9477      3102
+          正面     0.9656    0.9287    0.9468      3171
+
+    accuracy                         0.9472      6273
+   macro avg     0.9477    0.9474    0.9472      6273
+weighted avg     0.9479    0.9472    0.9472      6273
+
+混淆矩阵:
+ [[2997  105]
+ [ 226 2945]]
+训练曲线已保存: E:\作业们\电商评论情感分析\results\bert_curve.png
+最优模型已保存: E:\作业们\电商评论情感分析\checkpoints\bert_best.pt
