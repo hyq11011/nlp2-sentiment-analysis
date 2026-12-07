@@ -1,4 +1,4 @@
-"""逐单元执行 notebooks/*.ipynb 里的代码，确认它们真的能跑。
+"""逐单元执行项目根目录 nlp2_*.ipynb 里的代码，确认它们真的能跑。
 
 Notebook 是交付物的一部分，最常见的翻车方式是「单元顺序依赖」「路径写死」，
 静态看代码发现不了，所以这里按顺序真的执行一遍。含 `# CHECK: skip` 标记的单元
@@ -6,7 +6,7 @@ Notebook 是交付物的一部分，最常见的翻车方式是「单元顺序�
 
 用法：
     python tools/check_notebooks.py                 # 全部 notebook
-    python tools/check_notebooks.py notebooks/x.ipynb --verbose
+    python tools/check_notebooks.py nlp2_training.ipynb --verbose
 """
 
 from __future__ import annotations
@@ -111,12 +111,12 @@ def run_notebook(path: Path, verbose: bool) -> tuple[bool, list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("targets", nargs="*", help="默认 notebooks/ 下全部 ipynb")
+    ap.add_argument("targets", nargs="*", help="默认根目录 nlp2_*.ipynb")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
     _install_stubs()
-    paths = [Path(t) for t in args.targets] if args.targets else sorted((ROOT / "notebooks").glob("*.ipynb"))
+    paths = [Path(t) for t in args.targets] if args.targets else sorted(ROOT.glob("nlp2_*.ipynb"))
     if not paths:
         print("没有找到 notebook")
         return 1

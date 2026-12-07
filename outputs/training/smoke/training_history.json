@@ -5,7 +5,7 @@
   "epochs_run": 1,
   "best_epoch": 1,
   "best_val_macro_f1": 0.731725,
-  "train_time_sec": 0.7,
+  "train_time_sec": 1.47,
   "history": {
     "train_loss": [
       0.6448121662139893
@@ -23,7 +23,7 @@
       0.7317252866935742
     ],
     "epoch_time_sec": [
-      0.69
+      1.45
     ]
   }
 }

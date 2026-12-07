@@ -53,7 +53,7 @@
 | 复现训练 | `python train_sentiment.py --mode full --device auto`，产物写入 `outputs/training/full/` |
 | 已完成的训练与测试 | 本文档「本地实验结果」表；网页「结果评估」页；静态站点 `docs/artifacts/` |
 | 浏览器内训练 | 网页「浏览器训练」页，或直接看 `outputs/demo/browser_verification.json` 与 `outputs/demo/browser_training_selftest.png` |
-| 交作业的压缩包 | `outputs/defense/nlp2_training_code.zip`（代码与 notebook，不含数据与权重） |
+| 交作业的压缩包 | `nlp2_training_code.zip`（项目根目录，代码与 notebook，不含数据与权重） |
 | 答辩材料 | `outputs/defense/`：结课答辩 PPT、实验报告、90 秒录屏脚本、注意力热力图 |
 
 ---
@@ -139,12 +139,12 @@ setup_training.cmd
 
 | 文件 | 内容 | 是否重跑训练 |
 | --- | --- | --- |
-| `notebooks/nlp2_preprocessing.ipynb` | 数据清洗、分词、长度统计、词表构建，并生成预处理图表 | 否（只做预处理） |
-| `notebooks/nlp2_training.ipynb` | 三种模型的 smoke 训练，逐轮打印 loss / 验证 Macro-F1 | 是（smoke，约 20 秒） |
-| `notebooks/nlp2_full_training.ipynb` | 完整 8 轮训练与三个模型横向对比，汇总成表格 | 可选（已有产物时直接读 json） |
-| `notebooks/nlp2_colab_demo.ipynb` | 在 Colab 上一键跑通：装依赖、解压、训练、出指标与注意力图 | 是（在 Colab 上） |
+| `nlp2_preprocessing.ipynb` | 数据清洗、分词、长度统计、词表构建，并生成预处理图表 | 否（只做预处理） |
+| `nlp2_training.ipynb` | 三种模型的 smoke 训练，逐轮打印 loss / 验证 Macro-F1 | 是（smoke，约 20 秒） |
+| `nlp2_full_training.ipynb` | 完整 8 轮训练与三个模型横向对比，汇总成表格 | 可选（已有产物时直接读 json） |
+| `nlp2_colab_demo.ipynb` | 在 Colab 上一键跑通：装依赖、解压、训练、出指标与注意力图 | 是（在 Colab 上） |
 
-`notebooks/` 下已统一为这 4 个文件，全量单元校验结果 **4/4 通过**（`python tools/check_notebooks.py`）。
+这 4 个 notebook 直接放在项目根目录（与参考仓库一致），全量单元校验结果 **4/4 通过**（`python tools/check_notebooks.py`）。
 
 ### 在一台全新的电脑上运行
 
@@ -322,7 +322,7 @@ python tools/browser_verify.py --epochs 3 --screenshot
 - `outputs/defense/NLP-2_电商评论情感分析_结课答辩.pptx`：**16 页**汇报（任务范围 → 数据与预处理 → 三个模型 → 实测对比 → 训练曲线与最佳轮 → 混淆矩阵与分类别 → 超参调优 → 注意力可解释性 → 工程与交付 → 浏览器内训练 → 局限 → 结论），数字全部运行时从 `outputs/*.json` 读取，与本文档同一口径
 - `outputs/defense/NLP-2_电商评论情感分析_实验报告.docx`：完整实验报告（153 段、14 张表，含超参调优、可解释性案例、浏览器内训练一节）
 - `outputs/defense/NLP-2_90秒录屏脚本.txt`：90 秒演示录屏的分镜与剪辑要求
-- `outputs/defense/nlp2_training_code.zip`：代码与 notebook 打包（37 个文件，463 KB，不含数据与权重）
+- `nlp2_training_code.zip`（项目根目录）：代码与 notebook 打包（37 个文件，约 463 KB，不含数据与权重）
 - `outputs/analysis/attention_heatmap.png`：注意力热力图原图
 
 **口径说明**：本版本 PPT、报告、README、静态页统一为 **8 轮**口径（BiLSTM + Attention 91.93% / Macro-F1 0.9193）。早期 15 轮与 BERT 的数字只在报告里作为对照出现，不再作为主结果。
@@ -366,7 +366,7 @@ python build_pages.py
 │  ├─ vendor/                tf.min.js（TensorFlow.js 4.22.0）+ LICENSE
 │  ├─ data/                  浏览器训练小样本（*.bin / vocab.json / meta.json）
 │  └─ bt_selftest.html       浏览器训练自检页（自动训练并回传结果）
-├─ notebooks/                nlp2_preprocessing / nlp2_training / nlp2_full_training / nlp2_colab_demo
+├─ nlp2_*.ipynb              4 个 notebook：预处理 / smoke 训练 / 完整训练 / Colab 演示
 ├─ tools/                    打包、校验、取证脚本（见第十二节与下方说明）
 ├─ tests/                    15 个单元测试
 ├─ demo_samples/             sample_reviews.csv（12 条带标签样例）
@@ -388,7 +388,7 @@ python build_pages.py
 | `tools/check_notebooks.py` | 逐个单元执行 notebook，验证它们真的能跑 |
 | `tools/browser_verify.py` | 无头 Edge 打开自检页跑浏览器训练，回传指标与截图 |
 | `tools/live_verify.py` | 真起 `demo.py`，实测接口并落盘 |
-| `tools/pack_training_code.py` | 打 `outputs/defense/nlp2_training_code.zip` |
+| `tools/pack_training_code.py` | 打根目录 `nlp2_training_code.zip` |
 
 ---
 
