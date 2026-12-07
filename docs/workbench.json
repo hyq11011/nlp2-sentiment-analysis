@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 14:25:00",
+  "generated_at": "2026-12-07 09:46:45",
   "data": {
     "ready": true,
     "meta": {
@@ -545,7 +545,7 @@
       },
       "test_size": 500,
       "epochs_run": 1,
-      "train_time_sec": 0.71,
+      "train_time_sec": 1.47,
       "history": {
         "train_loss": [
           0.6448121662139893
@@ -563,7 +563,7 @@
           0.7317252866935742
         ],
         "epoch_time_sec": [
-          0.7
+          1.45
         ]
       },
       "cpu_check": {
